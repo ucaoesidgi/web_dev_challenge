@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="stylesheet" href="../styles.css" />
+    <title>Administration · Dev Web Challenge</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../"
+        ><span class="brand-mark">D</span><span>DEV WEB <b>ADMIN</b></span></a
+      >
+      <nav>
+        <a href="../">Voir la plateforme</a
+        ><button id="logout" class="btn btn-outline">Déconnexion</button>
+      </nav>
+    </header>
+    <main class="section">
+      <div class="eyebrow">ESPACE PRIVÉ</div>
+      <h2>Administration</h2>
+      <p class="muted">
+        Connectez-vous avec un compte autorisé dans la table admin_users. Cette
+        page ne donne aucun privilège à elle seule.
+      </p>
+      <section id="loginPanel" class="modal-card" style="max-width: 480px">
+        <form id="loginForm">
+          <label>E-mail<input id="email" type="email" required /></label
+          ><label
+            >Mot de passe<input id="password" type="password" required /></label
+          ><button class="btn btn-primary full">
+            Connexion administrateur
+          </button>
+        </form>
+        <p id="loginMsg" class="form-message"></p>
+      </section>
+      <section id="dashboard" class="hidden">
+        <div class="modal-card" style="max-width: 720px">
+          <h2>Publier un projet</h2>
+          <form id="projectForm">
+            <label>Titre<input id="title" required maxlength="100" /></label
+            ><label
+              >Équipe / auteurs<input
+                id="team"
+                required
+                maxlength="120" /></label
+            ><label
+              >Catégorie<input
+                id="category"
+                placeholder="HTML / CSS / JavaScript" /></label
+            ><label
+              >Description<textarea
+                id="description"
+                rows="4"
+                required
+                style="
+                  width: 100%;
+                  padding: 12px;
+                  border-radius: 9px;
+                  background: #0b1627;
+                  color: white;
+                  border: 1px solid #24334b;
+                "
+              ></textarea></label
+            ><label
+              >Lien du projet (URL)<input
+                id="url"
+                type="url"
+                placeholder="https://..." /></label
+            ><label
+              >Image (URL facultative)<input
+                id="image"
+                type="url"
+                placeholder="https://..." /></label
+            ><label
+              >État<select
+                id="status"
+                style="
+                  padding: 12px;
+                  background: #0b1627;
+                  color: white;
+                  border: 1px solid #24334b;
+                  border-radius: 9px;
+                "
+              >
+                <option value="published">Publier maintenant</option>
+                <option value="draft">Enregistrer en brouillon</option>
+              </select></label
+            ><button class="btn btn-primary">Enregistrer le projet</button>
+          </form>
+          <p id="projectMsg" class="form-message"></p>
+        </div>
+        <div style="height: 25px"></div>
+        <h2>Projets existants</h2>
+        <div id="adminProjects" class="ranking-list"></div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../config.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

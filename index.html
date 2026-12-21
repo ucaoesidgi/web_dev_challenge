@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Découvrez et votez pour les projets du Dev Web Challenge.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css"><title>Dev Web Challenge</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">D</span><span>DEV WEB <b>CHALLENGE</b></span></a>
+  <nav><a href="#projets">Projets</a><a href="#classement">Classement</a><button id="authBtn" class="btn btn-outline">Connexion</button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">UCAO-UUT · CLUB DE DÉVELOPPEMENT</div>
+    <h1>Les idées deviennent<br><span>des projets.</span></h1>
+    <p>Découvrez les réalisations des équipes, explorez leurs créations et votez pour vos projets préférés.</p>
+    <a class="btn btn-primary" href="#projets">Découvrir les projets <span>→</span></a>
+    <div class="hero-meta"><span>● Publication chaque mercredi</span><span>● Présentations chaque jeudi</span></div>
+  </section>
+  <section class="section" id="projets">
+    <div class="section-head"><div><div class="eyebrow">GALERIE</div><h2>Les projets</h2></div><span id="projectCount" class="muted">Chargement…</span></div>
+    <div id="projects" class="project-grid"><div class="empty">Chargement des projets…</div></div>
+  </section>
+  <section class="section leaderboard" id="classement">
+    <div class="section-head"><div><div class="eyebrow">COMMUNAUTÉ</div><h2>Les plus appréciés</h2></div></div>
+    <div id="ranking" class="ranking-list"><div class="empty">Le classement apparaîtra ici.</div></div>
+  </section>
+</main>
+<footer><span>DEV WEB CHALLENGE</span><span>Une initiative du Club de Développement · UCAO-UUT</span></footer>
+<div id="authModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeAuth">×</button><div class="eyebrow">ESPACE MEMBRE</div><h2 id="authTitle">Connexion</h2><p class="muted">Connectez-vous pour voter et gérer vos notifications.</p><form id="authForm"><label>Adresse e-mail<input id="email" type="email" required autocomplete="email"></label><label>Mot de passe<input id="password" type="password" required minlength="6" autocomplete="current-password"></label><button class="btn btn-primary full" id="authSubmit">Se connecter</button></form><button id="toggleAuth" class="text-btn">Créer un compte</button><p id="authMessage" class="form-message"></p></div></div>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
