@@ -73,3 +73,162 @@ create trigger votes_count_trigger after insert or delete on public.votes for ea
 -- IMPORTANT : après création de votre compte via la page publique,
 -- remplacez UUID_DU_COMPTE par son UUID (Authentication > Users).
 -- insert into public.admin_users(user_id) values ('UUID_DU_COMPTE');
+
+
+-- ==========================================
+-- DEV WEB CHALLENGE
+-- SYSTEME D'EVENEMENTS ADMINISTRATEUR
+-- ==========================================
+
+-- 1. Table des événements administrateur
+CREATE TABLE IF NOT EXISTS public.admin_events (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    event_type text NOT NULL CHECK (
+        event_type IN ('signup', 'project_published', 'vote')
+    ),
+
+    user_id uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+    user_email text,
+
+    project_id uuid REFERENCES public.projects(id) ON DELETE SET NULL,
+    project_title text,
+
+    created_at timestamptz NOT NULL DEFAULT now(),
+    read_at timestamptz
+);
+
+-- 2. Protection des données
+ALTER TABLE public.admin_events ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Admins read admin events"
+ON public.admin_events;
+
+CREATE POLICY "Admins read admin events"
+ON public.admin_events
+FOR SELECT
+TO authenticated
+USING (public.is_admin());
+
+GRANT SELECT ON public.admin_events TO authenticated;
+
+-- 3. Détection des nouvelles inscriptions
+CREATE OR REPLACE FUNCTION public.log_new_signup()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+    INSERT INTO public.admin_events (
+        event_type,
+        user_id,
+        user_email
+    )
+    VALUES (
+        'signup',
+        NEW.id,
+        NEW.email
+    );
+
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_auth_user_created_admin
+ON auth.users;
+
+CREATE TRIGGER on_auth_user_created_admin
+AFTER INSERT ON auth.users
+FOR EACH ROW
+EXECUTE FUNCTION public.log_new_signup();
+
+-- 4. Détection des nouveaux projets publiés
+CREATE OR REPLACE FUNCTION public.log_project_published()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status = 'published' THEN
+            INSERT INTO public.admin_events (
+                event_type,
+                project_id,
+                project_title
+            )
+            VALUES (
+                'project_published',
+                NEW.id,
+                NEW.title
+            );
+        END IF;
+
+    ELSIF NEW.status = 'published'
+       AND OLD.status IS DISTINCT FROM 'published' THEN
+
+        INSERT INTO public.admin_events (
+            event_type,
+            project_id,
+            project_title
+        )
+        VALUES (
+            'project_published',
+            NEW.id,
+            NEW.title
+        );
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_project_published_admin
+ON public.projects;
+
+CREATE TRIGGER on_project_published_admin
+AFTER INSERT OR UPDATE OF status
+ON public.projects
+FOR EACH ROW
+EXECUTE FUNCTION public.log_project_published();
+
+-- 5. Détection des nouveaux votes
+CREATE OR REPLACE FUNCTION public.log_new_vote()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+    v_title text;
+BEGIN
+    SELECT title
+    INTO v_title
+    FROM public.projects
+    WHERE id = NEW.project_id;
+
+    INSERT INTO public.admin_events (
+        event_type,
+        user_id,
+        project_id,
+        project_title
+    )
+    VALUES (
+        'vote',
+        NEW.user_id,
+        NEW.project_id,
+        v_title
+    );
+
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_new_vote_admin
+ON public.votes;
+
+CREATE TRIGGER on_new_vote_admin
+AFTER INSERT ON public.votes
+FOR EACH ROW
+EXECUTE FUNCTION public.log_new_vote();

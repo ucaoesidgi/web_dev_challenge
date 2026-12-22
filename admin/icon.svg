@@ -1,64 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
-  <defs>
-    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#102f62"/><stop offset="1" stop-color="#06132f"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
-      <stop offset="0" stop-color="#ffe56a"/><stop offset=".55" stop-color="#ffb800"/><stop offset="1" stop-color="#e88a00"/>
-    </linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#40d9ff"/><stop offset="1" stop-color="#0879d5"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
 
-  <rect width="1200" height="900" rx="36" fill="#f7faff"/>
-  <!-- laurel branches -->
-  <g fill="none" stroke="#e6a000" stroke-width="5" stroke-linecap="round">
-    <path d="M190 650 C115 510 145 310 290 170 M1010 650 C1085 510 1055 310 910 170"/>
-  </g>
-  <g fill="#ffc12e" stroke="#d98b00" stroke-width="2">
-    <path d="M205 560 Q130 535 150 470 Q210 480 205 560Z"/><path d="M180 480 Q115 440 145 385 Q205 410 180 480Z"/>
-    <path d="M180 390 Q145 335 195 290 Q235 345 180 390Z"/><path d="M225 300 Q205 235 270 205 Q295 265 225 300Z"/>
-    <path d="M995 560 Q1070 535 1050 470 Q990 480 995 560Z"/><path d="M1020 480 Q1085 440 1055 385 Q995 410 1020 480Z"/>
-    <path d="M1020 390 Q1055 335 1005 290 Q965 345 1020 390Z"/><path d="M975 300 Q995 235 930 205 Q905 265 975 300Z"/>
-  </g>
-
-  <!-- laptop -->
-  <g filter="url(#shadow)">
-    <path d="M330 205 Q330 185 355 185 H845 Q870 185 870 205 L835 430 H365Z" fill="url(#navy)" stroke="#0b244c" stroke-width="12"/>
-    <path d="M355 210 H845 L817 405 H383Z" fill="#0b2855" stroke="#3ca9ff" stroke-width="8"/>
-    <g stroke-linecap="round" stroke-width="9">
-      <path d="M405 270h95 M405 305h150 M405 340h115 M405 375h175" stroke="#27c5ff"/>
-      <path d="M405 290h45 M405 355h65" stroke="#ffb21c"/>
-      <path d="M700 270h90 M680 305h120 M710 340h85 M680 375h110" stroke="#64d7ff"/>
-    </g>
-    <path d="M300 430 H900 L870 465 H330Z" fill="#123a70" stroke="#0b244c" stroke-width="10"/>
-  </g>
-
-  <!-- trophy -->
-  <g filter="url(#shadow)" stroke="#0b244c" stroke-width="12" stroke-linejoin="round">
-    <path d="M465 105 H735 V240 Q735 335 600 365 Q465 335 465 240Z" fill="url(#gold)"/>
-    <path d="M465 145 H415 Q390 145 400 190 Q410 240 480 250 M735 145 H785 Q810 145 800 190 Q790 240 720 250" fill="none" stroke="#f7b900" stroke-width="24"/>
-    <path d="M575 360 H625 L640 405 H560Z" fill="url(#gold)"/>
-    <path d="M520 410 H680 L705 445 H495Z" fill="url(#gold)"/>
-    <path d="M535 215 l-38 -32 38 -32 M665 215 l38 -32 -38 -32 M615 145 l-30 75" fill="none" stroke="#09214a" stroke-width="13" stroke-linecap="round"/>
-    <path d="M600 260 l10 20 22 3 -16 15 4 22 -20 -11 -20 11 4 -22 -16 -15 22 -3Z" fill="#09214a" stroke="none"/>
-  </g>
-
-  <!-- main shield/banner -->
-  <g filter="url(#shadow)">
-    <path d="M170 465 Q170 445 200 440 Q600 400 1000 440 Q1030 445 1030 465 L1080 650 Q1085 675 1055 685 Q600 745 145 685 Q115 675 120 650Z" fill="url(#navy)" stroke="#ffbd18" stroke-width="12"/>
-    <path d="M300 700 Q600 730 900 700 L925 785 Q600 820 275 785Z" fill="url(#gold)" stroke="#0b244c" stroke-width="10"/>
-  </g>
-  <g font-family="Montserrat, Arial, sans-serif" font-weight="900" text-anchor="middle">
-    <text x="600" y="555" font-size="88" letter-spacing="3" fill="#ffffff">DEV <tspan fill="#27c5ff">WEB</tspan></text>
-    <text x="600" y="650" font-size="82" letter-spacing="2" fill="#ffffff">CHALLENGE</text>
-    <text x="600" y="765" font-size="43" letter-spacing="1" fill="#071b3e">– CLUB DevUCAO –</text>
-  </g>
-  <!-- coding medallion -->
-  <circle cx="600" cy="835" r="48" fill="url(#navy)" stroke="#ffbd18" stroke-width="9"/>
-  <text x="600" y="850" text-anchor="middle" font-family="Arial, sans-serif" font-size="37" font-weight="bold" fill="#fff">&lt;/&gt;</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#102b50"/>
+  <rect x="42" y="42" width="428" height="428" rx="90"
+        fill="#173f70"/>
+  <path d="M145 120h145c75 0 120 48 120 136s-45 136-120 136H145z"
+        fill="#ffffff"/>
+  <path d="M220 190v132h65c40 0 65-24 65-66s-25-66-65-66z"
+        fill="#102b50"/>
+  <circle cx="370" cy="370" r="32" fill="#39d5a5"/>
 </svg>
